@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Jack Bronziet</title>
+  <meta name="description" content="Landscape and outdoor photography by Jack Bronziet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body data-page="contact">
+  <header class="nav"></header>
+  <main>
+    <section class="section contact">
+      <header class="page-head">
+        <h1>Contact</h1>
+        <p class="lead" data-bind="contactIntro"></p>
+      </header>
+      <p class="contact-links">
+        <a class="email-link" href="#"></a>
+        <a class="insta-link" href="#" target="_blank" rel="noopener">Instagram</a>
+      </p>
+      <form class="contact-form" hidden>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+        <label>Name <input name="name" required autocomplete="name"></label>
+        <label>Email <input name="email" type="email" required autocomplete="email"></label>
+        <label>Message <textarea name="message" rows="6" required></textarea></label>
+        <p class="form-note">Your details are used only to reply to you. See the <a href="privacy.html">Privacy Policy</a>.</p>
+        <button class="btn" type="submit">Send message</button>
+        <p class="form-status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer></footer>
+  <script src="app.js"></script>
+</body>
+</html>

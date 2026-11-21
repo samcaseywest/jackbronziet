@@ -1,0 +1,68 @@
+# Pages CMS config — https://pagescms.org
+# Jack logs in at https://app.pagescms.org with GitHub and edits the site from there.
+media:
+  input: images
+  output: /images
+
+content:
+  - name: photos
+    label: Photos
+    type: file
+    path: content/photos.json
+    format: json
+    fields:
+      - name: photos
+        label: Photos (top of the list = top of the page)
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+          - name: title
+            label: Title (optional)
+            type: string
+          - name: tags
+            label: "Tags — used for the filter buttons (e.g. mountains, water, trees, wildlife, mist, night, abstract, black & white, human)"
+            type: string
+            list: true
+          - name: hidden
+            label: Hide this photo
+            type: boolean
+
+  - name: site
+    label: Site info
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: about, label: "About text (leave a blank line between paragraphs)", type: text }
+      - { name: aboutImage, label: About photo, type: image }
+      - { name: email, label: Email, type: string }
+      - { name: instagram, label: Instagram link, type: string }
+      - { name: contactIntro, label: Contact page intro, type: text }
+      - { name: showContactForm, label: Show contact form, type: boolean }
+      - { name: formKey, label: "Web3Forms access key (optional — makes the contact form faster; get one free at web3forms.com)", type: string }
+
+  - name: courses
+    label: Courses
+    type: file
+    path: content/courses.json
+    format: json
+    fields:
+      - { name: intro, label: Intro text, type: text }
+      - { name: interestTitle, label: "Register-interest heading", type: string }
+      - { name: interestText, label: "Register-interest text", type: text }
+      - name: items
+        label: Courses (top of the list = first on the page)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: dates, label: "Dates (e.g. 14–15 March 2027)", type: string }
+          - { name: price, label: "Price (e.g. £180)", type: string }
+          - { name: description, label: Description, type: text }
+          - { name: image, label: Photo, type: image }

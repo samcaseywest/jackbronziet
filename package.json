@@ -1,0 +1,13 @@
+{
+  "name": "jackbronziet-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npx --yes serve -l 8080 .",
+    "preview": "npm run build && npx --yes serve -l 8080 _site"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
+  }
+}
