@@ -136,6 +136,7 @@
     },
     {
       "image": "/images/upland-dsc-0502.jpg",
+      "title": "Breaking Through",
       "tags": [
         "mountains",
         "mist"
@@ -144,6 +145,7 @@
     },
     {
       "image": "/images/fauna-dsc-7011.jpg",
+      "title": "Welcome Swallows",
       "tags": [
         "wildlife",
         "water"
@@ -152,6 +154,7 @@
     },
     {
       "image": "/images/human-39.jpg",
+      "title": "ISS Passover",
       "tags": [
         "human",
         "night"
@@ -160,6 +163,7 @@
     },
     {
       "image": "/images/trees-dsc-0181.jpg",
+      "title": "Webs",
       "tags": [
         "trees",
         "mist"
@@ -168,6 +172,7 @@
     },
     {
       "image": "/images/water-dsc-3389.jpg",
+      "title": "A Memory of Stormier Times",
       "tags": [
         "water"
       ],
