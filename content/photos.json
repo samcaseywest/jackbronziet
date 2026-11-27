@@ -377,6 +377,7 @@
     },
     {
       "image": "/images/fauna-dsc-9137.jpg",
+      "title": "Perched",
       "tags": [
         "wildlife"
       ],
@@ -384,13 +385,17 @@
     },
     {
       "image": "/images/trees-dsc-2503.jpg",
+      "title": "Frozen Reeds",
       "tags": [
-        "abstract"
+        "abstract",
+        "trees",
+        "minimalism"
       ],
       "hidden": false
     },
     {
       "image": "/images/water-v2-3.jpg",
+      "title": "Three Falls",
       "tags": [
         "water"
       ],
@@ -398,6 +403,7 @@
     },
     {
       "image": "/images/trees-dsc-2751.jpg",
+      "title": "Reflected Pines",
       "tags": [
         "trees",
         "water",
@@ -408,6 +414,7 @@
     },
     {
       "image": "/images/upland-dsc-3419.jpg",
+      "title": "Hailstorm",
       "tags": [
         "mountains",
         "mist"
@@ -416,6 +423,7 @@
     },
     {
       "image": "/images/trees-dsc-5626.jpg",
+      "title": "Lonely Pine",
       "tags": [
         "trees"
       ],
@@ -423,6 +431,7 @@
     },
     {
       "image": "/images/upland-dsc-4811-edit.jpg",
+      "title": "Return to Sand",
       "tags": [
         "mountains"
       ],
@@ -430,6 +439,16 @@
     },
     {
       "image": "/images/trees-dsc-5666.jpg",
+      "title": "Bittersweet vol. 1",
+      "tags": [
+        "trees",
+        "mountains"
+      ],
+      "hidden": false
+    },
+    {
+      "image": "/images/trees-dsc-5731.jpg",
+      "title": "Bittersweet vol. 2",
       "tags": [
         "trees"
       ],
@@ -437,6 +456,7 @@
     },
     {
       "image": "/images/upland-dsc-5739.jpg",
+      "title": "Caledonian",
       "tags": [
         "mountains",
         "water",
@@ -445,16 +465,12 @@
       "hidden": false
     },
     {
-      "image": "/images/trees-dsc-5731.jpg",
-      "tags": [
-        "trees"
-      ],
-      "hidden": false
-    },
-    {
       "image": "/images/upland-dsc-5841.jpg",
+      "title": "Giuthas-Albannach",
       "tags": [
-        "mountains"
+        "mountains",
+        "minimalism",
+        "abstract"
       ],
       "hidden": false
     },
