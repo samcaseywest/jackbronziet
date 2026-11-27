@@ -136,6 +136,15 @@
       "hidden": false
     },
     {
+      "image": "/images/water-dsc-8430.jpg",
+      "title": "Before the Freeze",
+      "tags": [
+        "water",
+        "trees"
+      ],
+      "hidden": false
+    },
+    {
       "image": "/images/upland-dsc-0502.jpg",
       "title": "Breaking Through",
       "tags": [
@@ -326,14 +335,6 @@
         "trees",
         "mist",
         "black & white"
-      ],
-      "hidden": false
-    },
-    {
-      "image": "/images/water-dsc-8430.jpg",
-      "tags": [
-        "water",
-        "trees"
       ],
       "hidden": false
     },
