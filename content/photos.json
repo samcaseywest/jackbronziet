@@ -851,11 +851,20 @@
     },
     {
       "image": "/images/upland-dsc-8446.jpg",
-      "title": "On the Mountain Small",
+      "title": "On the Mountain Small vol. 1 ",
       "tags": [
         "mist",
         "trees",
         "mountains"
+      ],
+      "hidden": false
+    },
+    {
+      "image": "/images/upland-dsc-8490.jpg",
+      "title": "On the Mountain Small vol. 2",
+      "tags": [
+        "mist",
+        "trees"
       ],
       "hidden": false
     },
@@ -901,18 +910,11 @@
     },
     {
       "image": "/images/upland-dsc-8469.jpg",
+      "title": "Fell after Fell",
       "tags": [
         "mountains",
         "mist",
         "abstract"
-      ],
-      "hidden": false
-    },
-    {
-      "image": "/images/upland-dsc-8490.jpg",
-      "tags": [
-        "mist",
-        "trees"
       ],
       "hidden": false
     }
