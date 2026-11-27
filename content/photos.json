@@ -333,6 +333,7 @@
     },
     {
       "image": "/images/upland-dsc-2920.jpg",
+      "title": "Breaking",
       "tags": [
         "abstract"
       ],
@@ -340,6 +341,7 @@
     },
     {
       "image": "/images/fauna-dsc-7379.jpg",
+      "title": "Statue",
       "tags": [
         "wildlife",
         "water"
@@ -348,6 +350,7 @@
     },
     {
       "image": "/images/human-f50835456.jpg",
+      "title": "Eternity",
       "tags": [
         "human",
         "mist",
@@ -357,6 +360,7 @@
     },
     {
       "image": "/images/water-dsc-8434.jpg",
+      "title": "Rapids",
       "tags": [
         "water",
         "trees"
@@ -365,6 +369,7 @@
     },
     {
       "image": "/images/upland-dsc-2927.jpg",
+      "title": "Beyond the Storm",
       "tags": [
         "abstract"
       ],
