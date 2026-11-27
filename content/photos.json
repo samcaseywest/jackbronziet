@@ -602,6 +602,7 @@
     },
     {
       "image": "/images/trees-dsc-6985.jpg",
+      "title": "Isolated from the Family",
       "tags": [
         "trees",
         "mist"
@@ -610,6 +611,7 @@
     },
     {
       "image": "/images/upland-dsc-6189.jpg",
+      "title": "Looming",
       "tags": [
         "mountains",
         "trees"
@@ -618,6 +620,7 @@
     },
     {
       "image": "/images/trees-dsc-6987.jpg",
+      "title": "Descent into the Clouds",
       "tags": [
         "trees",
         "mist"
@@ -626,6 +629,7 @@
     },
     {
       "image": "/images/upland-dsc-6259.jpg",
+      "title": "Boulder Field",
       "tags": [
         "mountains",
         "trees"
@@ -634,6 +638,16 @@
     },
     {
       "image": "/images/trees-dsc-6994.jpg",
+      "title": "Memorial to the Forest vol. 1",
+      "tags": [
+        "trees",
+        "mist"
+      ],
+      "hidden": false
+    },
+    {
+      "image": "/images/trees-dsc-7000.jpg",
+      "title": "Memorial to the Forest vol. 2",
       "tags": [
         "trees",
         "mist"
@@ -642,6 +656,7 @@
     },
     {
       "image": "/images/upland-dsc-6308-edit.jpg",
+      "title": "Temperate",
       "tags": [
         "mountains",
         "water",
@@ -650,15 +665,8 @@
       "hidden": false
     },
     {
-      "image": "/images/trees-dsc-7000.jpg",
-      "tags": [
-        "trees",
-        "mist"
-      ],
-      "hidden": false
-    },
-    {
       "image": "/images/upland-dsc-6329.jpg",
+      "title": "Washing Over",
       "tags": [
         "mountains",
         "water"
@@ -667,6 +675,17 @@
     },
     {
       "image": "/images/trees-dsc-8361.jpg",
+      "title": "Copse vol. 1 ",
+      "tags": [
+        "trees",
+        "water",
+        "mist"
+      ],
+      "hidden": false
+    },
+    {
+      "image": "/images/trees-dsc-8368.jpg",
+      "title": "Copse vol. 2",
       "tags": [
         "trees",
         "water",
@@ -678,15 +697,6 @@
       "image": "/images/upland-dsc-6908.jpg",
       "tags": [
         "mountains",
-        "mist"
-      ],
-      "hidden": false
-    },
-    {
-      "image": "/images/trees-dsc-8368.jpg",
-      "tags": [
-        "trees",
-        "water",
         "mist"
       ],
       "hidden": false
