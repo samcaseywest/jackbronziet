@@ -45,6 +45,7 @@
     },
     {
       "image": "/images/water-25.jpg",
+      "title": "Alpine Sunset",
       "tags": [
         "water",
         "mountains"
@@ -53,6 +54,7 @@
     },
     {
       "image": "/images/upland-dsc-0381.jpg",
+      "title": "Peaking Through",
       "tags": [
         "mountains"
       ],
@@ -60,6 +62,7 @@
     },
     {
       "image": "/images/fauna-dsc-5389.jpg",
+      "title": "The Dipper",
       "tags": [
         "wildlife"
       ],
@@ -67,6 +70,7 @@
     },
     {
       "image": "/images/human-28.jpg",
+      "title": "Rainbow",
       "tags": [
         "human"
       ],
@@ -74,6 +78,7 @@
     },
     {
       "image": "/images/trees-29.jpg",
+      "title": "Forest Rays",
       "tags": [
         "trees"
       ],
@@ -81,6 +86,7 @@
     },
     {
       "image": "/images/water-9.jpg",
+      "title": "Draped Amongst the Trees",
       "tags": [
         "water"
       ],
@@ -88,6 +94,7 @@
     },
     {
       "image": "/images/upland-dsc-0384.jpg",
+      "title": "Memories of Sheppards Past",
       "tags": [
         "mountains"
       ],
@@ -95,6 +102,7 @@
     },
     {
       "image": "/images/fauna-dsc-5425.jpg",
+      "title": "Gannets",
       "tags": [
         "wildlife"
       ],
@@ -102,6 +110,7 @@
     },
     {
       "image": "/images/human-36.jpg",
+      "title": "Trails",
       "tags": [
         "human",
         "night"
@@ -110,6 +119,7 @@
     },
     {
       "image": "/images/trees-dsc-0176-pano.jpg",
+      "title": "Old Growth",
       "tags": [
         "trees",
         "mist"
@@ -118,6 +128,7 @@
     },
     {
       "image": "/images/water-dsc-3011.jpg",
+      "title": "Frozen Over",
       "tags": [
         "water"
       ],
