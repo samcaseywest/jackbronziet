@@ -476,6 +476,16 @@
     },
     {
       "image": "/images/trees-dsc-5992.jpg",
+      "title": "Huddled vol. 1",
+      "tags": [
+        "trees",
+        "mist"
+      ],
+      "hidden": false
+    },
+    {
+      "image": "/images/trees-dsc-6005.jpg",
+      "title": "Huddled vol. 2",
       "tags": [
         "trees",
         "mist"
@@ -484,6 +494,7 @@
     },
     {
       "image": "/images/upland-dsc-5844.jpg",
+      "title": "Slioch",
       "tags": [
         "mountains",
         "water"
@@ -492,6 +503,7 @@
     },
     {
       "image": "/images/trees-dsc-6002.jpg",
+      "title": "Life Stages",
       "tags": [
         "trees",
         "mist"
@@ -500,21 +512,15 @@
     },
     {
       "image": "/images/upland-dsc-5898.jpg",
+      "title": "Stach Pollaidh",
       "tags": [
         "mountains"
       ],
       "hidden": false
     },
     {
-      "image": "/images/trees-dsc-6005.jpg",
-      "tags": [
-        "trees",
-        "mist"
-      ],
-      "hidden": false
-    },
-    {
       "image": "/images/upland-dsc-5938.jpg",
+      "title": "Inselbergs",
       "tags": [
         "mountains"
       ],
@@ -522,6 +528,7 @@
     },
     {
       "image": "/images/trees-dsc-6478.jpg",
+      "title": "Reaching Out",
       "tags": [
         "trees"
       ],
@@ -529,6 +536,7 @@
     },
     {
       "image": "/images/upland-dsc-5952.jpg",
+      "title": "Cloud Forest vol. 1",
       "tags": [
         "mountains",
         "mist",
@@ -537,15 +545,18 @@
       "hidden": false
     },
     {
-      "image": "/images/trees-dsc-6973.jpg",
+      "image": "/images/upland-dsc-6015.jpg",
+      "title": "Cloud Forest vol. 2",
       "tags": [
-        "trees",
-        "mist"
+        "mountains",
+        "mist",
+        "trees"
       ],
       "hidden": false
     },
     {
       "image": "/images/upland-dsc-5980.jpg",
+      "title": "What Remains",
       "tags": [
         "trees",
         "water",
@@ -554,7 +565,8 @@
       "hidden": false
     },
     {
-      "image": "/images/trees-dsc-6979.jpg",
+      "image": "/images/trees-dsc-6973.jpg",
+      "title": "Laurissilva Sunset vol. 1",
       "tags": [
         "trees",
         "mist"
@@ -562,16 +574,17 @@
       "hidden": false
     },
     {
-      "image": "/images/upland-dsc-6015.jpg",
+      "image": "/images/trees-dsc-6979.jpg",
+      "title": "Laurissilva Sunset vol. 2 ",
       "tags": [
-        "mountains",
-        "mist",
-        "trees"
+        "trees",
+        "mist"
       ],
       "hidden": false
     },
     {
       "image": "/images/trees-dsc-6981.jpg",
+      "title": "Laurissilva Sunset vol. 3",
       "tags": [
         "trees",
         "mist"
@@ -580,6 +593,7 @@
     },
     {
       "image": "/images/upland-dsc-6029.jpg",
+      "title": "Liathach",
       "tags": [
         "mountains",
         "mist"
