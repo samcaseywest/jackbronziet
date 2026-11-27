@@ -10,6 +10,7 @@
     },
     {
       "image": "/images/upland-20.jpg",
+      "title": "Bolt from the Blue",
       "tags": [
         "mountains"
       ],
@@ -17,6 +18,7 @@
     },
     {
       "image": "/images/fauna-dsc-4995.jpg",
+      "title": "Aborted Landing",
       "tags": [
         "wildlife",
         "abstract"
@@ -25,6 +27,7 @@
     },
     {
       "image": "/images/human-22.jpg",
+      "title": "Catching Light",
       "tags": [
         "human"
       ],
@@ -32,6 +35,7 @@
     },
     {
       "image": "/images/trees-19.jpg",
+      "title": "Still standing",
       "tags": [
         "trees",
         "mist",
