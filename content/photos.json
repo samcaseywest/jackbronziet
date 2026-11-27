@@ -128,19 +128,19 @@
       "hidden": false
     },
     {
-      "image": "/images/water-dsc-3011.jpg",
-      "title": "Frozen Over",
-      "tags": [
-        "water"
-      ],
-      "hidden": false
-    },
-    {
       "image": "/images/water-dsc-8430.jpg",
       "title": "Before the Freeze",
       "tags": [
         "water",
         "trees"
+      ],
+      "hidden": false
+    },
+    {
+      "image": "/images/water-dsc-3011.jpg",
+      "title": "Frozen Over",
+      "tags": [
+        "water"
       ],
       "hidden": false
     },
