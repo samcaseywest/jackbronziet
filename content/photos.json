@@ -704,6 +704,25 @@
     },
     {
       "image": "/images/upland-dsc-7326.jpg",
+      "title": "Memory of Violent Times vol. 1",
+      "tags": [
+        "abstract",
+        "mountains"
+      ],
+      "hidden": false
+    },
+    {
+      "image": "/images/upland-dsc-7337.jpg",
+      "title": "Memory of Violent Times vol. 2",
+      "tags": [
+        "abstract",
+        "mountains"
+      ],
+      "hidden": false
+    },
+    {
+      "image": "/images/upland-dsc-7342.jpg",
+      "title": "Memory of Violent Times vol. 3",
       "tags": [
         "abstract",
         "mountains"
@@ -712,6 +731,7 @@
     },
     {
       "image": "/images/trees-dsc-8390.jpg",
+      "title": "Survivors",
       "tags": [
         "trees",
         "water",
@@ -720,15 +740,8 @@
       "hidden": false
     },
     {
-      "image": "/images/upland-dsc-7337.jpg",
-      "tags": [
-        "abstract",
-        "mountains"
-      ],
-      "hidden": false
-    },
-    {
       "image": "/images/trees-dsc-8409.jpg",
+      "title": "Upended",
       "tags": [
         "trees",
         "water",
@@ -737,15 +750,17 @@
       "hidden": false
     },
     {
-      "image": "/images/upland-dsc-7342.jpg",
+      "image": "/images/trees-f54631936.jpg",
+      "title": "Tendrils vol. 1",
       "tags": [
-        "abstract",
-        "mountains"
+        "trees",
+        "mist"
       ],
       "hidden": false
     },
     {
-      "image": "/images/trees-f54631936.jpg",
+      "image": "/images/trees-f55480832.jpg",
+      "title": "Tendrils vol. 2",
       "tags": [
         "trees",
         "mist"
@@ -754,6 +769,25 @@
     },
     {
       "image": "/images/upland-dsc-7610.jpg",
+      "title": "Dawn above the Clouds vol. 1",
+      "tags": [
+        "mountains",
+        "mist"
+      ],
+      "hidden": false
+    },
+    {
+      "image": "/images/upland-dsc-7628.jpg",
+      "title": "Dawn above the Clouds vol. 2",
+      "tags": [
+        "mountains",
+        "mist"
+      ],
+      "hidden": false
+    },
+    {
+      "image": "/images/upland-dsc-7617.jpg",
+      "title": "Dawn above the Clouds vol. 3",
       "tags": [
         "mountains",
         "mist"
@@ -762,38 +796,16 @@
     },
     {
       "image": "/images/trees-f54756864.jpg",
+      "title": "Fading into Nothing",
       "tags": [
         "trees",
-        "mist"
-      ],
-      "hidden": false
-    },
-    {
-      "image": "/images/upland-dsc-7617.jpg",
-      "tags": [
-        "mountains",
-        "mist"
-      ],
-      "hidden": false
-    },
-    {
-      "image": "/images/trees-f55480832.jpg",
-      "tags": [
-        "trees",
-        "mist"
-      ],
-      "hidden": false
-    },
-    {
-      "image": "/images/upland-dsc-7628.jpg",
-      "tags": [
-        "mountains",
         "mist"
       ],
       "hidden": false
     },
     {
       "image": "/images/upland-dsc-7665.jpg",
+      "title": "Engulfing",
       "tags": [
         "mountains",
         "mist"
@@ -802,6 +814,7 @@
     },
     {
       "image": "/images/upland-dsc-7669.jpg",
+      "title": "Morning Shroud",
       "tags": [
         "mountains",
         "mist",
@@ -811,6 +824,7 @@
     },
     {
       "image": "/images/upland-dsc-7704.jpg",
+      "title": "Cloud Layers",
       "tags": [
         "mountains",
         "mist"
@@ -819,6 +833,16 @@
     },
     {
       "image": "/images/upland-dsc-8288.jpg",
+      "title": "Rebirth vol. 1",
+      "tags": [
+        "trees",
+        "mountains"
+      ],
+      "hidden": false
+    },
+    {
+      "image": "/images/upland-dsc-8511.jpg",
+      "title": "Rebirth vol. 2",
       "tags": [
         "trees",
         "mountains"
@@ -827,6 +851,7 @@
     },
     {
       "image": "/images/upland-dsc-8446.jpg",
+      "title": "On the Mountain Small",
       "tags": [
         "mist",
         "trees",
@@ -836,6 +861,7 @@
     },
     {
       "image": "/images/upland-dsc-8449.jpg",
+      "title": "Lingering Fog",
       "tags": [
         "mountains",
         "mist",
@@ -844,7 +870,8 @@
       "hidden": false
     },
     {
-      "image": "/images/upland-dsc-8464.jpg",
+      "image": "/images/upland-dsc-8468.jpg",
+      "title": "Lone Birches vol. 1",
       "tags": [
         "mountains",
         "mist",
@@ -853,7 +880,18 @@
       "hidden": false
     },
     {
-      "image": "/images/upland-dsc-8468.jpg",
+      "image": "/images/upland-dsc-8464.jpg",
+      "title": "Lone Birches vol. 2",
+      "tags": [
+        "mountains",
+        "mist",
+        "black & white"
+      ],
+      "hidden": false
+    },
+    {
+      "image": "/images/upland-dsc-8476.jpg",
+      "title": "Lone Birches vol. 3",
       "tags": [
         "mountains",
         "mist",
@@ -871,27 +909,10 @@
       "hidden": false
     },
     {
-      "image": "/images/upland-dsc-8476.jpg",
-      "tags": [
-        "mountains",
-        "mist",
-        "black & white"
-      ],
-      "hidden": false
-    },
-    {
       "image": "/images/upland-dsc-8490.jpg",
       "tags": [
         "mist",
         "trees"
-      ],
-      "hidden": false
-    },
-    {
-      "image": "/images/upland-dsc-8511.jpg",
-      "tags": [
-        "trees",
-        "mountains"
       ],
       "hidden": false
     }
