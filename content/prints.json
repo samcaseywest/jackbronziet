@@ -1,5 +1,5 @@
 {
-  "enabled": false,
+  "enabled": true,
   "intro": "Selected photographs are available as fine-art prints. Click a print for sizes, prices and more details.",
   "buyText": "To buy a print, send me a message with the print and size you'd like. I'll reply with payment and delivery details.",
   "items": [
@@ -8,13 +8,21 @@
       "image": "/images/upland-20.jpg",
       "price": "From £45",
       "sizes": [
-        { "size": "A4 (21 × 29.7 cm)", "price": "£45" },
-        { "size": "A3 (29.7 × 42 cm)", "price": "£75" },
-        { "size": "A2 (42 × 59.4 cm)", "price": "£120" }
+        {
+          "size": "A4 (21 × 29.7 cm)",
+          "price": "£45"
+        },
+        {
+          "size": "A3 (29.7 × 42 cm)",
+          "price": "£75"
+        },
+        {
+          "size": "A2 (42 × 59.4 cm)",
+          "price": "£120"
+        }
       ],
       "description": "EXAMPLE PRINT — edit or remove this in the admin before turning the Prints page on.\n\nA short story about the photograph: where it was taken, the conditions, and what drew you to the scene.",
       "details": "Giclée print on archival fine-art paper. Unframed, signed on the reverse. Shipped flat or rolled in a protective tube.",
-      "shopifyUrl": "",
       "soldOut": false
     }
   ]
