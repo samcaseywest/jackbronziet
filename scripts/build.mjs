@@ -8,7 +8,7 @@ import sharp from 'sharp';
 
 const OUT = '_site';
 const FULL = 2400, THUMB = 900;
-const COPY = ['index.html', 'about.html', 'courses.html', 'contact.html', 'privacy.html', 'cookies.html', 'terms.html', 'style.css', 'app.js', 'content', 'favicon.svg'];
+const COPY = ['index.html', 'about.html', 'courses.html', 'contact.html', 'privacy.html', 'cookies.html', 'terms.html', 'style.css', 'app.js', 'content', 'favicon.ico', 'icons', 'site.webmanifest'];
 
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
