@@ -8,13 +8,14 @@
   --nav-h: 68px;
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "Inter", system-ui, sans-serif;
+  --text-font: "EB Garamond", Garamond, Georgia, serif;
 }
 
 * { box-sizing: border-box; }
 body {
   margin: 0; min-height: 100svh; display: flex; flex-direction: column;
   background: var(--bg); color: var(--text);
-  font: 300 16px/1.7 var(--sans);
+  font: 400 18px/1.65 var(--text-font);
   -webkit-font-smoothing: antialiased;
 }
 main { flex: 1; }
@@ -39,11 +40,11 @@ img { display: block; max-width: 100%; }
 }
 .brand { display: flex; flex-direction: column; text-decoration: none; line-height: 1.1; }
 .brand-name { font: 500 1.45rem var(--serif); letter-spacing: .01em; }
-.brand-sub { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+.brand-sub { font-family: var(--sans); font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
 
 .nav-links { display: flex; align-items: center; gap: 4px; }
 .nav-links a {
-  text-decoration: none; font-size: .86rem; font-weight: 400; color: var(--muted);
+  text-decoration: none; font-size: 1rem; font-weight: 400; color: var(--muted);
   padding: 8px 16px; border-radius: 999px; transition: color .2s, background .2s;
 }
 .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, .06); }
@@ -75,7 +76,7 @@ h1 { font: 400 clamp(2.4rem, 5vw, 3.6rem)/1.05 var(--serif); margin: 0 0 .3em; }
 .btn {
   display: inline-block; border: 1px solid var(--text); background: none; color: var(--text);
   padding: .75em 1.7em; border-radius: 999px; text-decoration: none;
-  font: 400 .82rem var(--sans); letter-spacing: .04em; cursor: pointer; transition: .2s;
+  font: 400 .95rem var(--text-font); letter-spacing: .04em; cursor: pointer; transition: .2s;
 }
 .btn:hover { background: var(--text); color: var(--bg); }
 .btn:disabled { opacity: .5; cursor: default; }
@@ -89,7 +90,7 @@ h1 { font: 400 clamp(2.4rem, 5vw, 3.6rem)/1.05 var(--serif); margin: 0 0 .3em; }
 .filters button {
   background: none; border: 1px solid var(--line); color: var(--muted);
   padding: .5em 1.1em; border-radius: 999px; cursor: pointer;
-  font: 400 .8rem var(--sans); text-transform: capitalize; transition: .2s;
+  font: 400 .92rem var(--text-font); text-transform: capitalize; transition: .2s;
 }
 .filters button:hover { color: var(--text); border-color: var(--muted); }
 .filters button.active { background: var(--text); color: var(--bg); border-color: var(--text); }
@@ -119,7 +120,7 @@ h1 { font: 400 clamp(2.4rem, 5vw, 3.6rem)/1.05 var(--serif); margin: 0 0 .3em; }
 .course img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .course-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .course h2 { font: 500 1.6rem/1.15 var(--serif); margin: 0; }
-.course-meta { color: var(--accent); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; margin: 0; }
+.course-meta { color: var(--accent); font-size: .88rem; letter-spacing: .1em; text-transform: uppercase; margin: 0; }
 .course-desc { color: var(--muted); margin: 0 0 8px; flex: 1; }
 .course .btn { align-self: flex-start; }
 .empty { color: var(--muted); border: 1px dashed var(--line); padding: 32px; text-align: center; }
@@ -133,10 +134,10 @@ h1 { font: 400 clamp(2.4rem, 5vw, 3.6rem)/1.05 var(--serif); margin: 0 0 .3em; }
 .contact-links a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
 .contact-links a:hover { border-color: currentColor; }
 .contact-form { display: grid; gap: 16px; }
-.contact-form label { display: grid; gap: 6px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.contact-form label { display: grid; gap: 6px; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .contact-form input, .contact-form textarea {
   background: var(--bg-2); border: 1px solid var(--line); color: var(--text);
-  padding: 12px 14px; font: 300 1rem var(--sans); border-radius: 8px;
+  padding: 12px 14px; font: 400 1.05rem var(--text-font); border-radius: 8px;
 }
 .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); }
 .contact-form .btn { justify-self: start; }
@@ -145,7 +146,7 @@ h1 { font: 400 clamp(2.4rem, 5vw, 3.6rem)/1.05 var(--serif); margin: 0 0 .3em; }
 
 /* ---------- Footer ---------- */
 footer {
-  border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem;
   padding: 24px clamp(16px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 8px 24px;
   justify-content: space-between; max-width: 1600px; width: 100%; margin: 0 auto;
 }
@@ -156,7 +157,7 @@ footer p { margin: 0; }
 .foot-legal { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; width: 100%; }
 .foot-legal a { text-decoration: none; }
 .foot-legal a:hover { color: var(--text); }
-.form-note { color: var(--muted); font-size: .85rem; margin: 0; }
+.form-note { color: var(--muted); font-size: .95rem; margin: 0; }
 
 /* ---------- Cookie notice ---------- */
 .cookie-notice { position: fixed; z-index: 40; left: 16px; right: 16px; bottom: 16px; margin: 0 auto; max-width: 720px;
@@ -208,7 +209,7 @@ footer p { margin: 0; }
   .about { grid-template-columns: 1fr; }
   .about-img img { max-width: 260px; }
   .filters { position: static; gap: 6px; padding: 0; margin-bottom: 18px; }
-  .filters button { padding: .45em .85em; font-size: .78rem; }
+  .filters button { padding: .45em .85em; font-size: .88rem; }
   .filters .count { margin-left: .3em; }
   .grid { columns: 2 150px; column-gap: 6px; }
   .grid figure { margin-bottom: 6px; }
