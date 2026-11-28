@@ -7,7 +7,7 @@
   --line: #262a28;
   --nav-h: 68px;
   --serif: "Cormorant Garamond", Georgia, serif;
-  --sans: "Inter", system-ui, sans-serif;
+  --sans: system-ui, sans-serif;
   --text-font: "EB Garamond", Garamond, Georgia, serif;
 }
 
@@ -40,7 +40,7 @@ img { display: block; max-width: 100%; }
 }
 .brand { display: flex; flex-direction: column; text-decoration: none; line-height: 1.1; }
 .brand-name { font: 500 1.45rem var(--serif); letter-spacing: .01em; }
-.brand-sub { font-family: var(--sans); font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+.brand-sub { font-family: var(--text-font); font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
 
 .nav-links { display: flex; align-items: center; gap: 4px; }
 .nav-links a {
