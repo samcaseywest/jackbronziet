@@ -159,6 +159,36 @@ footer p { margin: 0; }
 .foot-legal a:hover { color: var(--text); }
 .form-note { color: var(--muted); font-size: .95rem; margin: 0; }
 
+/* ---------- Prints ---------- */
+.prints { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 28px 20px; }
+.prints.empty { display: block; }
+.print-card { text-decoration: none; display: flex; flex-direction: column; gap: 14px; }
+.print-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--bg-2); transition: opacity .3s; }
+.print-card:hover img { opacity: .85; }
+.print-card h2 { font: 500 1.45rem/1.15 var(--serif); margin: 0; }
+.print-card-body { display: flex; flex-direction: column; gap: 4px; }
+.print-price { color: var(--accent); margin: 0; letter-spacing: .04em; }
+.back-link { display: inline-block; color: var(--muted); text-decoration: none; margin-bottom: 24px; }
+.back-link:hover { color: var(--text); }
+.print-detail { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.print-detail.empty { display: block; }
+.print-img { margin: 0; }
+.print-img img { width: 100%; max-height: 82svh; object-fit: contain; object-position: top left; }
+.print-info { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; position: sticky; top: calc(var(--nav-h) + 24px); }
+.print-info h1 { margin: 0; }
+.print-info h2 { font: 400 1.4rem/1.2 var(--serif); margin: 18px 0 0; }
+.print-info .print-price { font-size: 1.2rem; }
+.print-desc { margin: 0; color: var(--muted); max-width: 60ch; }
+.print-note { margin: 0; color: var(--muted); font-size: .95rem; }
+.print-size { display: grid; gap: 6px; width: 100%; max-width: 360px; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.print-size select { font: 400 1.05rem var(--text-font); letter-spacing: 0; text-transform: none; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.btn-solid { background: var(--text); color: var(--bg); }
+.btn-solid:hover { background: none; color: var(--text); }
+@media (max-width: 820px) {
+  .print-detail { grid-template-columns: 1fr; }
+  .print-info { position: static; }
+}
+
 /* ---------- Cookie notice ---------- */
 .cookie-notice { position: fixed; z-index: 40; left: 16px; right: 16px; bottom: 16px; margin: 0 auto; max-width: 720px;
   background: var(--bg-2); border: 1px solid var(--line); padding: 14px 18px; display: flex; align-items: center; gap: 16px;

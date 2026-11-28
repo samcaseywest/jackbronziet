@@ -25,6 +25,7 @@ A simple, fast portfolio site with four pages:
      - Drag photos up/down to change the order (top of the list = top of the page).
    - **Site info** — name, tagline, About text and photo, email, Instagram, contact form on/off.
    - **Courses** — the intro text and the list of courses (title, dates, price, description, photo). Remove them all and the page shows a "coming soon" message instead.
+   - **Prints** — the *Show the Prints page* switch at the top puts the page live (and adds "Prints" to the menu); switch it off to hide it again. Add prints with a photo, title, price, optional sizes with their own prices, a description and print details. Each print gets its own page with an *Enquire to buy* button that pre-fills the contact form. Paste a **Shopify link** into a print and its button becomes *Buy this print* and goes straight to Shopify. Tick *Sold out* to stop sales of one print.
 3. Click **Save**. The live site updates about a minute later.
 
 Upload photos at full size if you like — they're automatically resized for the web (2400px, plus small thumbnails for the grid).

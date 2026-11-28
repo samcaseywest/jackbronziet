@@ -66,3 +66,32 @@ content:
           - { name: price, label: "Price (e.g. £180)", type: string }
           - { name: description, label: Description, type: text }
           - { name: image, label: Photo, type: image }
+
+  - name: prints
+    label: Prints
+    type: file
+    path: content/prints.json
+    format: json
+    fields:
+      - { name: enabled, label: "SHOW THE PRINTS PAGE ON THE WEBSITE — turn on when you're ready to sell prints", type: boolean }
+      - { name: intro, label: Intro text at the top of the Prints page, type: text }
+      - { name: buyText, label: "How to buy (shown under the Enquire button until a Shopify link is added)", type: text }
+      - name: items
+        label: Prints (top of the list = first on the page)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: image, label: Photo, type: image, required: true }
+          - { name: price, label: "Price shown on the Prints page (e.g. From £45)", type: string }
+          - name: sizes
+            label: "Sizes & prices (optional — visitors pick one on the print's page)"
+            type: object
+            list: true
+            fields:
+              - { name: size, label: "Size (e.g. A3 (29.7 × 42 cm))", type: string }
+              - { name: price, label: "Price (e.g. £75)", type: string }
+          - { name: description, label: "About this print (leave a blank line between paragraphs)", type: text }
+          - { name: details, label: "Print details (paper, framing, signed, edition, delivery…)", type: text }
+          - { name: shopifyUrl, label: "Shopify link (optional — when set, the button becomes 'Buy this print' and goes to Shopify)", type: string }
+          - { name: soldOut, label: Sold out, type: boolean }

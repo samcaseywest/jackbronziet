@@ -27,16 +27,22 @@ const NAV = [
   ['index', 'index.html', 'Portfolio'],
   ['about', 'about.html', 'About'],
   ['courses', 'courses.html', 'Courses'],
+  ['prints', 'prints.html', 'Prints'], // only shown when turned on in the admin
 ];
 
-function renderChrome(site) {
+// "Bolt from the Blue" -> "bolt-from-the-blue" (used in print page links)
+const slug = (t) => norm(t).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function renderChrome(site, showPrints) {
   const nav = $('.nav');
   nav.innerHTML = `
     <div class="nav-inner">
       <a class="brand" href="index.html"><span class="brand-name"></span><span class="brand-sub"></span></a>
       <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
       <nav class="nav-links">
-        ${NAV.map(([id, href, label]) => `<a href="${href}"${id === PAGE ? ' class="active" aria-current="page"' : ''}>${label}</a>`).join('')}
+        ${NAV.filter(([id]) => id !== 'prints' || showPrints)
+          .map(([id, href, label]) => `<a href="${href}"${id === PAGE || (id === 'prints' && PAGE === 'print') ? ' class="active" aria-current="page"' : ''}>${label}</a>`)
+          .join('')}
         <a class="nav-icon" target="_blank" rel="noopener" aria-label="Instagram">${INSTAGRAM_ICON}</a>
         <a class="nav-cta${PAGE === 'contact' ? ' active' : ''}" href="contact.html">Contact</a>
       </nav>
@@ -112,8 +118,11 @@ function bindText(site) {
 }
 
 async function load() {
-  const site = await fetch('content/site.json').then((r) => r.json());
-  renderChrome(site);
+  const [site, prints] = await Promise.all([
+    fetch('content/site.json').then((r) => r.json()),
+    fetch('content/prints.json').then((r) => r.json()).catch(() => ({})),
+  ]);
+  renderChrome(site, !!prints.enabled);
   bindText(site);
   cookieNotice();
 
@@ -128,7 +137,124 @@ async function load() {
     $('.about-img').appendChild(img);
   }
   if (PAGE === 'courses') renderCourses(await fetch('content/courses.json').then((r) => r.json()));
+  if (PAGE === 'prints') renderPrints(prints);
+  if (PAGE === 'print') renderPrint(prints);
   if (PAGE === 'contact') renderContact(site);
+}
+
+// ---------- Prints ----------
+const printItems = (c) => (c.items || []).filter((it) => it.title && it.image);
+
+function printsOff(box) {
+  // Page is switched off in the admin: keep it out of search results and say so.
+  const robots = el('meta');
+  robots.name = 'robots';
+  robots.content = 'noindex';
+  document.head.append(robots);
+  box.className = 'empty';
+  box.append(el('p', '', 'Prints aren’t available just yet. If you’re interested in buying one, please get in touch.'));
+  const a = el('a', 'btn', 'Get in touch');
+  a.href = 'contact.html';
+  box.append(a);
+}
+
+function renderPrints(c) {
+  const wrap = $('.prints');
+  $$('[data-bind-prints]').forEach((e) => (e.textContent = c[e.dataset.bindPrints] || ''));
+  if (!c.enabled) return printsOff(wrap);
+  const items = printItems(c);
+  if (!items.length) {
+    wrap.className = 'empty';
+    wrap.textContent = 'New prints coming soon.';
+    return;
+  }
+  items.forEach((it) => {
+    const card = el('a', 'print-card');
+    card.href = 'print.html?p=' + slug(it.title);
+    const img = new Image();
+    img.src = thumb(it.image);
+    img.alt = it.title;
+    img.loading = 'lazy';
+    const body = el('div', 'print-card-body');
+    body.append(el('h2', '', it.title));
+    if (it.soldOut) body.append(el('p', 'print-price', 'Sold out'));
+    else if (it.price) body.append(el('p', 'print-price', it.price));
+    card.append(img, body);
+    wrap.append(card);
+  });
+}
+
+function renderPrint(c) {
+  const box = $('.print-detail');
+  if (!c.enabled) {
+    $('.back-link').hidden = true;
+    return printsOff(box);
+  }
+  const want = new URLSearchParams(location.search).get('p');
+  const it = printItems(c).find((x) => slug(x.title) === want);
+  if (!it) {
+    box.className = 'empty';
+    box.textContent = 'Sorry, that print couldn’t be found.';
+    return;
+  }
+  document.title = `${it.title} — Prints — Jack Bronziet`;
+
+  const img = new Image();
+  img.src = src(it.image);
+  img.alt = it.title;
+  const figure = el('figure', 'print-img');
+  figure.append(img);
+
+  const info = el('div', 'print-info');
+  info.append(el('h1', '', it.title));
+  const sizes = (it.sizes || []).filter((x) => x.size);
+  const priceEl = el('p', 'print-price', it.soldOut ? 'Sold out' : it.price || '');
+  info.append(priceEl);
+  String(it.description || '')
+    .split(/\n\s*\n/)
+    .forEach((para) => para.trim() && info.append(el('p', 'print-desc', para.trim())));
+
+  let select;
+  if (sizes.length && !it.soldOut) {
+    const label = el('label', 'print-size', 'Size');
+    select = el('select');
+    sizes.forEach((x, i) => {
+      const o = el('option', '', x.price ? `${x.size} — ${x.price}` : x.size);
+      o.value = i;
+      select.append(o);
+    });
+    label.append(select);
+    info.append(label);
+  }
+
+  const buy = el('a', 'btn btn-solid');
+  if (it.soldOut) {
+    buy.textContent = 'Enquire about this print';
+    buy.href = 'contact.html?print=' + encodeURIComponent(it.title);
+  } else if (it.shopifyUrl) {
+    // Later: each print links to its Shopify product page.
+    buy.textContent = 'Buy this print';
+    buy.href = it.shopifyUrl;
+    buy.target = '_blank';
+    buy.rel = 'noopener';
+  } else {
+    buy.textContent = 'Enquire to buy';
+    const update = () => {
+      const size = select ? sizes[select.value] : null;
+      const q = new URLSearchParams({ print: it.title });
+      if (size) q.set('size', size.price ? `${size.size} (${size.price})` : size.size);
+      buy.href = 'contact.html?' + q;
+    };
+    if (select) select.onchange = update;
+    update();
+  }
+  info.append(buy);
+  if (!it.shopifyUrl && !it.soldOut && c.buyText) info.append(el('p', 'print-note', c.buyText));
+  if (it.details) {
+    info.append(el('h2', '', 'Print details'));
+    info.append(el('p', 'print-desc', it.details));
+  }
+  box.append(figure, info);
 }
 
 function renderCourses(c) {
@@ -176,7 +302,10 @@ function renderContact(site) {
   form.hidden = false;
   const course = new URLSearchParams(location.search).get('course');
   const interest = new URLSearchParams(location.search).get('interest');
-  if (course) form.message.value = `Hi Jack, I'm interested in the "${course}" course.\n\n`;
+  const print = new URLSearchParams(location.search).get('print');
+  const size = new URLSearchParams(location.search).get('size');
+  if (print) form.message.value = `Hi Jack, I'd like to buy a print of "${print}"${size ? `, size ${size}` : ''}.\n\n`;
+  else if (course) form.message.value = `Hi Jack, I'm interested in the "${course}" course.\n\n`;
   else if (interest) form.message.value = `Hi Jack, I'd like to register my interest in your courses and workshops.\n\n`;
 
   // Sent via Web3Forms when an access key is set in Site info (fast, free),
@@ -191,7 +320,7 @@ function renderContact(site) {
     status.textContent = '';
     try {
       const data = Object.fromEntries(new FormData(form));
-      const subject = course ? `Course enquiry: ${course}` : interest ? 'Course interest' : 'New message from your website';
+      const subject = print ? `Print enquiry: ${print}` : course ? `Course enquiry: ${course}` : interest ? 'Course interest' : 'New message from your website';
       const web3 = (site.formKey || '').trim();
       const url = web3 ? 'https://api.web3forms.com/submit' : 'https://formsubmit.co/ajax/' + encodeURIComponent(site.email);
       const payload = web3
@@ -326,7 +455,7 @@ function setupGallery(photos) {
 // Discourage saving images: no right-click menu, dragging, long-press save,
 // or Ctrl/Cmd+S / Ctrl/Cmd+P. (Screenshots can't be blocked by any website.)
 function protectImages() {
-  const guarded = (t) => t instanceof Element && t.closest('img, figure, .about-img, .course, .lightbox, .grid');
+  const guarded = (t) => t instanceof Element && t.closest('img, figure, .about-img, .course, .lightbox, .grid, .print-card');
   document.addEventListener('contextmenu', (e) => { if (guarded(e.target)) e.preventDefault(); });
   document.addEventListener('dragstart', (e) => { if (guarded(e.target)) e.preventDefault(); });
   document.addEventListener('keydown', (e) => {
