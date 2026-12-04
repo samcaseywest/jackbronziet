@@ -8,7 +8,7 @@ import sharp from 'sharp';
 
 const OUT = '_site';
 const FULL = 2400, THUMB = 900;
-const COPY = ['index.html', 'about.html', 'courses.html', 'contact.html', 'prints.html', 'print.html', 'privacy.html', 'cookies.html', 'terms.html', 'style.css', 'app.js', 'content', 'favicon.ico', 'icons', 'site.webmanifest'];
+const COPY = ['index.html', 'portfolio.html', 'blog.html', 'post.html', 'about.html', 'courses.html', 'contact.html', 'prints.html', 'print.html', 'privacy.html', 'cookies.html', 'terms.html', 'style.css', 'app.js', 'content', 'favicon.ico', 'icons', 'site.webmanifest'];
 
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
@@ -38,4 +38,23 @@ for (const page of COPY.filter((f) => f.endsWith('.html'))) {
   const html = await readFile(file, 'utf8');
   await writeFile(file, html.replace('</head>', '  <meta name="thumbs" content="1">\n</head>'));
 }
-console.log(`Built ${OUT}/ with ${n} images`);
+// Blog: list published posts (newest first) for the Blog page, since the
+// browser can't list a folder itself.
+const posts = [];
+for (const f of (await readdir('content/blog').catch(() => [])).filter((f) => f.endsWith('.json'))) {
+  const p = JSON.parse(await readFile(path.join('content/blog', f), 'utf8'));
+  if (p.draft || !p.title) continue;
+  const firstText = (p.body || []).find((b) => b._block === 'text' && b.text)?.text || '';
+  const plain = firstText.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  posts.push({
+    slug: f.replace(/\.json$/, ''),
+    title: p.title,
+    date: p.date || '',
+    cover: p.cover || (p.body || []).find((b) => b._block === 'photo' && b.image)?.image || '',
+    excerpt: (p.excerpt || '').trim() || (plain.length > 180 ? plain.slice(0, 180).replace(/\s+\S*$/, '') + '…' : plain),
+  });
+}
+posts.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+await writeFile(path.join(OUT, 'content/blog-index.json'), JSON.stringify(posts, null, 2));
+
+console.log(`Built ${OUT}/ with ${n} images and ${posts.length} blog posts`);

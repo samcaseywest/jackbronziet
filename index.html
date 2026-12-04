@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jack Bronziet</title>
+  <title>Jack Bronziet — Landscape and Outdoor Photography</title>
   <meta name="description" content="Landscape and outdoor photography by Jack Bronziet.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,25 +15,20 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 </head>
-<body data-page="index">
+<body data-page="home" class="landing">
   <header class="nav"></header>
   <main>
-    <section class="section">
-      <header class="page-head">
-        <h1>Portfolio</h1>
-        <p class="lead" data-bind="tagline"></p>
-      </header>
-      <div class="filters" role="toolbar" aria-label="Filter photos"></div>
-      <div class="grid"></div>
+    <section class="hero">
+      <div class="hero-slide" aria-hidden="true"></div>
+      <div class="hero-slide" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <h1 class="hero-title" data-bind="name">Jack Bronziet</h1>
+        <p class="hero-sub" data-bind="tagline"></p>
+        <nav class="home-boxes" aria-label="Explore"></nav>
+      </div>
     </section>
   </main>
   <footer></footer>
-  <div class="lightbox" hidden aria-modal="true" role="dialog">
-    <button class="lb-close" aria-label="Close">×</button>
-    <button class="lb-prev" aria-label="Previous">‹</button>
-    <figure><img alt=""><figcaption></figcaption></figure>
-    <button class="lb-next" aria-label="Next">›</button>
-  </div>
   <script src="app.js"></script>
 </body>
 </html>

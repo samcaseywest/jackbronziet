@@ -1,0 +1,16 @@
+{
+  "seconds": 6,
+  "slideshow": [
+    "/images/water-25.jpg",
+    "/images/upland-dsc-5739.jpg",
+    "/images/trees-dsc-0176-pano.jpg",
+    "/images/upland-dsc-6029.jpg",
+    "/images/upland-dsc-7628.jpg",
+    "/images/upland-dsc-5980.jpg"
+  ],
+  "boxes": [
+    { "page": "blog", "label": "Blog", "text": "Stories from the field", "icon": "" },
+    { "page": "portfolio", "label": "Portfolio", "text": "The collection", "icon": "" },
+    { "page": "courses", "label": "Courses", "text": "Workshops & bespoke experiences", "icon": "" }
+  ]
+}

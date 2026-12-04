@@ -2,8 +2,10 @@
 
 A simple, fast portfolio site with four pages:
 
-- **Portfolio** (`index.html`) — one big gallery with filter buttons (Mountains, Water, Trees, Wildlife, Mist…)
+- **Home** (`index.html`) — full-screen photo slideshow with boxes linking to the main sections
+- **Portfolio** (`portfolio.html`) — one big gallery with filter buttons (Mountains, Water, Trees, Wildlife, Mist…)
 - **About** (`about.html`)
+- **Blog** (`blog.html`, posts open in `post.html`)
 - **Courses** (`courses.html`) — workshops/courses, each with an *Enquire* button that pre-fills the contact form
 - **Contact** (`contact.html`) — email, Instagram and a contact form
 
@@ -16,7 +18,9 @@ A simple, fast portfolio site with four pages:
 ## For Jack: editing the site
 
 1. Go to **https://app.pagescms.org** and sign in with GitHub.
-2. Open the site's repository. You'll see two sections in the sidebar:
+2. Open the site's repository. Sections in the sidebar:
+   - **Home page** — *Slideshow photos*: pick several photos (they fade from one to the next in that order); *Seconds each photo stays on screen*; *Boxes*: choose what each box links to (Blog, Portfolio, Courses, Prints, About or Contact), its title, a short line, and an optional icon photo. Top of the list is the left box; drag to reorder, add or remove boxes.
+   - **Blog** — click *Add an entry* for a new post. Give it a title, date and cover photo, then build the post from blocks: *Text* (with bold, italics, headings, links and lists) and *Photo* (with an optional caption, and *Wide* to let it run wider than the text). Drag blocks to put photos exactly where you want them. Tick *Draft* to keep a post off the site while you work on it. An *Example post* draft is there to show how it works — delete it whenever you like.
    - **Photos** — the gallery. Each photo has:
      - *Photo* — upload a new one or choose an existing one
      - *Title* — optional; shown on hover and in the full-screen view

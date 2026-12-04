@@ -24,11 +24,14 @@ const INSTAGRAM_ICON =
   '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
 
 const NAV = [
-  ['index', 'index.html', 'Portfolio'],
-  ['about', 'about.html', 'About'],
+  ['portfolio', 'portfolio.html', 'Portfolio'],
+  ['blog', 'blog.html', 'Blog'],
   ['courses', 'courses.html', 'Courses'],
   ['prints', 'prints.html', 'Prints'], // only shown when turned on in the admin
+  ['about', 'about.html', 'About'],
 ];
+// Sub-pages that highlight their parent in the menu
+const NAV_PARENT = { print: 'prints', post: 'blog' };
 
 // "Bolt from the Blue" -> "bolt-from-the-blue" (used in print page links)
 const slug = (t) => norm(t).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -41,7 +44,7 @@ function renderChrome(site, showPrints) {
       <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
       <nav class="nav-links">
         ${NAV.filter(([id]) => id !== 'prints' || showPrints)
-          .map(([id, href, label]) => `<a href="${href}"${id === PAGE || (id === 'prints' && PAGE === 'print') ? ' class="active" aria-current="page"' : ''}>${label}</a>`)
+          .map(([id, href, label]) => `<a href="${href}"${id === (NAV_PARENT[PAGE] || PAGE) ? ' class="active" aria-current="page"' : ''}>${label}</a>`)
           .join('')}
         <a class="nav-icon" target="_blank" rel="noopener" aria-label="Instagram">${INSTAGRAM_ICON}</a>
         <a class="nav-cta${PAGE === 'contact' ? ' active' : ''}" href="contact.html">Contact</a>
@@ -126,10 +129,13 @@ async function load() {
   bindText(site);
   cookieNotice();
 
-  if (PAGE === 'index') {
+  if (PAGE === 'home') renderHome(await fetch('content/home.json').then((r) => r.json()), prints);
+  if (PAGE === 'portfolio') {
     const data = await fetch('content/photos.json').then((r) => r.json());
     setupGallery((data.photos || []).filter((p) => p.image && !p.hidden));
   }
+  if (PAGE === 'blog') renderBlog();
+  if (PAGE === 'post') renderPost();
   if (PAGE === 'about' && site.aboutImage) {
     const img = new Image();
     img.src = thumb(site.aboutImage);
@@ -140,6 +146,171 @@ async function load() {
   if (PAGE === 'prints') renderPrints(prints);
   if (PAGE === 'print') renderPrint(prints);
   if (PAGE === 'contact') renderContact(site);
+}
+
+// ---------- Landing page ----------
+// Default labels and line icons for the boxes; the admin picks which pages appear.
+const BOX_PAGES = {
+  portfolio: ['portfolio.html', 'Portfolio', '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/>'],
+  blog: ['blog.html', 'Blog', '<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h6"/>'],
+  courses: ['courses.html', 'Courses', '<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5"/>'],
+  prints: ['prints.html', 'Prints', '<rect x="5" y="3" width="14" height="18" rx="1"/><rect x="8" y="6" width="8" height="9"/>'],
+  about: ['about.html', 'About', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7"/>'],
+  contact: ['contact.html', 'Contact', '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3 7 9 6 9-6"/>'],
+};
+
+function renderHome(home, prints) {
+  // If someone follows an old gallery link (index.html#mountains), send them to the portfolio.
+  if (location.hash) return location.replace('portfolio.html' + location.hash);
+
+  // Slideshow: two stacked layers cross-fade; each image waits until it has loaded.
+  const slides = (home.slideshow || []).map(src).filter(Boolean);
+  const layers = $$('.hero-slide');
+  const secs = Math.max(2, Number(home.seconds) || 6);
+  const small = matchMedia('(max-width: 700px)').matches;
+  const url = (p) => (small ? thumb(p) : p);
+  let i = 0, front = 0;
+  const showSlide = (n) =>
+    new Promise((done) => {
+      const img = new Image();
+      img.onload = img.onerror = () => {
+        const next = layers[1 - front];
+        next.style.backgroundImage = `url("${url(slides[n])}")`;
+        next.classList.add('on');
+        layers[front].classList.remove('on');
+        front = 1 - front;
+        done();
+      };
+      img.src = url(slides[n]);
+    });
+  if (slides.length) {
+    showSlide(0);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (slides.length > 1 && !still) {
+      const tick = async () => {
+        i = (i + 1) % slides.length;
+        await showSlide(i);
+        setTimeout(tick, secs * 1000);
+      };
+      setTimeout(tick, secs * 1000);
+    }
+  }
+
+  // Boxes, left to right, as set in the admin
+  const wrap = $('.home-boxes');
+  (home.boxes || [])
+    .filter((b) => BOX_PAGES[b.page] && (b.page !== 'prints' || prints.enabled))
+    .forEach((b) => {
+      const [href, label, icon] = BOX_PAGES[b.page];
+      const a = el('a', 'home-box');
+      a.href = href;
+      const ic = el('span', 'home-icon');
+      if (b.icon) {
+        const img = new Image();
+        img.src = thumb(b.icon);
+        img.alt = '';
+        ic.append(img);
+      } else {
+        ic.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">${icon}</svg>`;
+      }
+      a.append(ic, el('span', 'home-label', b.label || label));
+      if (b.text) a.append(el('span', 'home-text', b.text));
+      wrap.append(a);
+    });
+  wrap.style.setProperty('--n', wrap.children.length || 1);
+}
+
+// ---------- Blog ----------
+const fmtDate = (d) => {
+  const t = new Date(d);
+  return isNaN(t) ? '' : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+};
+
+// Post text comes from the admin's rich-text editor (HTML). Strip anything
+// that could run code, and fix image paths so they work on any domain.
+function cleanHTML(html) {
+  const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+  doc.querySelectorAll('script, style, iframe, object, embed, form, link, meta').forEach((n) => n.remove());
+  doc.querySelectorAll('*').forEach((n) => {
+    [...n.attributes].forEach((a) => {
+      if (/^on/i.test(a.name) || /^\s*javascript:/i.test(a.value)) n.removeAttribute(a.name);
+    });
+    if (n.tagName === 'IMG') n.setAttribute('src', src(n.getAttribute('src')));
+    if (n.tagName === 'A' && /^https?:/.test(n.getAttribute('href') || '')) {
+      n.target = '_blank';
+      n.rel = 'noopener';
+    }
+  });
+  return doc.body.innerHTML;
+}
+
+async function renderBlog() {
+  const wrap = $('.posts');
+  // blog-index.json is generated by the build from content/blog/*.json
+  const posts = await fetch('content/blog-index.json').then((r) => r.json()).catch(() => []);
+  if (!posts.length) {
+    wrap.className = 'empty';
+    wrap.textContent = 'The first posts are coming soon.';
+    return;
+  }
+  posts.forEach((p) => {
+    const card = el('a', 'course post-card');
+    card.href = 'post.html?p=' + encodeURIComponent(p.slug);
+    if (p.cover) {
+      const img = new Image();
+      img.src = thumb(p.cover);
+      img.alt = '';
+      img.loading = 'lazy';
+      card.append(img);
+    }
+    const body = el('div', 'course-body');
+    if (p.date) body.append(el('p', 'course-meta', fmtDate(p.date)));
+    body.append(el('h2', '', p.title));
+    if (p.excerpt) body.append(el('p', 'course-desc', p.excerpt));
+    body.append(el('span', 'btn', 'Read post'));
+    card.append(body);
+    wrap.append(card);
+  });
+}
+
+async function renderPost() {
+  const box = $('.post');
+  const id = new URLSearchParams(location.search).get('p') || '';
+  const post = /^[\w-]+$/.test(id) ? await fetch(`content/blog/${id}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null) : null;
+  if (!post || post.draft) {
+    box.className = 'post empty';
+    box.textContent = 'Sorry, that post couldn’t be found.';
+    return;
+  }
+  document.title = `${post.title} — Jack Bronziet`;
+  const head = el('header', 'post-head');
+  if (post.date) head.append(el('p', 'course-meta', fmtDate(post.date)));
+  head.append(el('h1', '', post.title || ''));
+  box.append(head);
+  if (post.cover) {
+    const fig = el('figure', 'post-fig wide');
+    const img = new Image();
+    img.src = src(post.cover);
+    img.alt = '';
+    fig.append(img);
+    box.append(fig);
+  }
+  (post.body || []).forEach((b) => {
+    if (b._block === 'photo' && b.image) {
+      const fig = el('figure', 'post-fig' + (b.wide ? ' wide' : ''));
+      const img = new Image();
+      img.src = src(b.image);
+      img.alt = b.caption || '';
+      img.loading = 'lazy';
+      fig.append(img);
+      if (b.caption) fig.append(el('figcaption', '', b.caption));
+      box.append(fig);
+    } else if (b._block === 'text' && b.text) {
+      const t = el('div', 'post-text');
+      t.innerHTML = cleanHTML(b.text);
+      box.append(t);
+    }
+  });
 }
 
 // ---------- Prints ----------
@@ -455,7 +626,7 @@ function setupGallery(photos) {
 // Discourage saving images: no right-click menu, dragging, long-press save,
 // or Ctrl/Cmd+S / Ctrl/Cmd+P. (Screenshots can't be blocked by any website.)
 function protectImages() {
-  const guarded = (t) => t instanceof Element && t.closest('img, figure, .about-img, .course, .lightbox, .grid, .print-card');
+  const guarded = (t) => t instanceof Element && t.closest('img, figure, .about-img, .course, .lightbox, .grid, .print-card, .hero, .post');
   document.addEventListener('contextmenu', (e) => { if (guarded(e.target)) e.preventDefault(); });
   document.addEventListener('dragstart', (e) => { if (guarded(e.target)) e.preventDefault(); });
   document.addEventListener('keydown', (e) => {

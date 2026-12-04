@@ -5,6 +5,82 @@ media:
   output: /images
 
 content:
+  - name: home
+    label: Home page
+    type: file
+    path: content/home.json
+    format: json
+    fields:
+      - name: slideshow
+        label: "Slideshow photos (pick several — they fade from one to the next in this order)"
+        type: image
+        options:
+          multiple: true
+      - name: seconds
+        label: Seconds each photo stays on screen
+        type: number
+        options: { min: 2, max: 60 }
+      - name: boxes
+        label: "Boxes (top of the list = left-most box)"
+        type: object
+        list: true
+        fields:
+          - name: page
+            label: Links to
+            type: select
+            options:
+              values:
+                - { value: blog, label: Blog }
+                - { value: portfolio, label: Portfolio }
+                - { value: courses, label: Courses }
+                - { value: prints, label: Prints }
+                - { value: about, label: About }
+                - { value: contact, label: Contact }
+          - { name: label, label: "Box title (e.g. Blog)", type: string }
+          - { name: text, label: "Short line under the title (optional)", type: string }
+          - { name: icon, label: "Icon image (optional — leave empty for a simple line icon)", type: image }
+
+  - name: blog
+    label: Blog
+    type: collection
+    path: content/blog
+    format: json
+    filename: '{year}-{month}-{day}-{primary}.json'
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: date
+        label: Date
+        type: date
+        options: { format: yyyy-MM-dd }
+      - { name: draft, label: "Draft (tick to hide this post from the website)", type: boolean }
+      - { name: cover, label: "Cover photo (shown on the Blog page and at the top of the post)", type: image }
+      - { name: excerpt, label: "Summary for the Blog page (optional — otherwise the start of the post is used)", type: text }
+      - name: body
+        label: "Post — add Text and Photo blocks, drag to reorder"
+        type: block
+        list: true
+        blocks:
+          - name: text
+            label: Text
+            fields:
+              - name: text
+                label: Text
+                type: rich-text
+                options: { format: html, media: false }
+          - name: photo
+            label: Photo
+            fields:
+              - { name: image, label: Photo, type: image, required: true }
+              - { name: caption, label: "Caption (optional)", type: string }
+              - { name: wide, label: "Wide (let the photo run wider than the text)", type: boolean }
+
   - name: photos
     label: Photos
     type: file

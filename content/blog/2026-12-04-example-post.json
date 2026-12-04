@@ -1,0 +1,29 @@
+{
+  "title": "Example post",
+  "date": "2026-12-04",
+  "draft": true,
+  "cover": "/images/upland-dsc-6029.jpg",
+  "excerpt": "A short summary shown on the Blog page.",
+  "body": [
+    {
+      "_block": "text",
+      "text": "<p>This is an <strong>example draft</strong> to show how posts work. It is not shown on the website while “Draft” is ticked.</p><p>Write text in a <em>Text</em> block, then add a <em>Photo</em> block wherever you want an image, and carry on writing in another Text block below it. Drag blocks up and down to reorder them.</p>"
+    },
+    {
+      "_block": "photo",
+      "image": "/images/upland-dsc-5980.jpg",
+      "caption": "Captions are optional.",
+      "wide": false
+    },
+    {
+      "_block": "text",
+      "text": "<h2>Headings, links and lists work too</h2><ul><li>Use the toolbar for <strong>bold</strong>, <em>italics</em> and <a href=\"https://www.instagram.com/jackbronziet/\">links</a>.</li><li>Tick “Wide” on a photo to let it run wider than the text.</li></ul>"
+    },
+    {
+      "_block": "photo",
+      "image": "/images/trees-dsc-0176-pano.jpg",
+      "caption": "",
+      "wide": true
+    }
+  ]
+}

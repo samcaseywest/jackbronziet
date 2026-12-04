@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio — Jack Bronziet</title>
+  <meta name="description" content="Landscape and outdoor photography by Jack Bronziet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+</head>
+<body data-page="portfolio">
+  <header class="nav"></header>
+  <main>
+    <section class="section">
+      <header class="page-head">
+        <h1>Portfolio</h1>
+        <p class="lead" data-bind="tagline"></p>
+      </header>
+      <div class="filters" role="toolbar" aria-label="Filter photos"></div>
+      <div class="grid"></div>
+    </section>
+  </main>
+  <footer></footer>
+  <div class="lightbox" hidden aria-modal="true" role="dialog">
+    <button class="lb-close" aria-label="Close">×</button>
+    <button class="lb-prev" aria-label="Previous">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lb-next" aria-label="Next">›</button>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
