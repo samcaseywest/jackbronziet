@@ -1,16 +1,35 @@
 {
-  "seconds": 6,
   "slideshow": [
-    "/images/water-25.jpg",
-    "/images/upland-dsc-5739.jpg",
-    "/images/trees-dsc-0176-pano.jpg",
     "/images/upland-dsc-6029.jpg",
     "/images/upland-dsc-7628.jpg",
-    "/images/upland-dsc-5980.jpg"
+    "/images/upland-dsc-5980.jpg",
+    "/images/trees-dsc-5626.jpg",
+    "/images/fauna-dsc-4995.jpg",
+    "/images/trees-dsc-5666.jpg",
+    "/images/trees-dsc-8390.jpg",
+    "/images/trees-f54756864.jpg",
+    "/images/upland-dsc-5938.jpg",
+    "/images/upland-dsc-6308-edit.jpg",
+    "/images/upland-dsc-6329.jpg",
+    "/images/upland-dsc-8511.jpg",
+    "/images/upland-dsc-7617.jpg"
   ],
+  "seconds": 10,
   "boxes": [
-    { "page": "blog", "label": "Blog", "text": "Stories from the field", "icon": "" },
-    { "page": "portfolio", "label": "Portfolio", "text": "The collection", "icon": "" },
-    { "page": "courses", "label": "Courses", "text": "Workshops & bespoke experiences", "icon": "" }
+    {
+      "page": "blog",
+      "label": "Blog",
+      "text": "Stories from the field"
+    },
+    {
+      "page": "portfolio",
+      "label": "Portfolio",
+      "text": "The collection"
+    },
+    {
+      "page": "courses",
+      "label": "Courses",
+      "text": "Workshops & bespoke experiences"
+    }
   ]
 }
